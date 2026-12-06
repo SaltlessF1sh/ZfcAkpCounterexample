@@ -1,0 +1,420 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+
+\theoremstyle{plain}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{corollary}[definition]{Corollary}
+
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Mon}{\operatorname{Mon}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Reg}{\mathbf{Reg}}
+\newcommand{\Card}{\mathbf{Card}}
+\newcommand{\Ord}{\mathbf{Ord}}
+\newcommand{\Acc}{\mathbf{Acc}}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\SAKP}{\mathcal{S}_{\mathrm{AKP}}}
+
+\title{An Accessible Set Functor Converging in $\kappa + \omega^2$ Steps in $\mathrm{ZFC}$}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+In pure $\mathrm{ZFC}$, we construct an injection-preserving $(2^{\aleph_0})^{++}$-accessible set functor $F : \Set \to \Set$ whose terminal sequence stabilizes at precisely $\kappa + \omega^2 \notin \SAKP$, where $\kappa := \min\{\lambda \in \Card \mid 2^\lambda > 2^{\aleph_0}\}$.
+
+\section{Cardinal Parameters, the Functor \texorpdfstring{$F$}{F}, and Basic Properties}
+
+\begin{proposition}\label{prop:jump}
+Define
+\[
+  \theta \;:=\; 2^{\aleph_0}, \qquad
+  \kappa \;:=\; \min\bigl\{\lambda \in \Card \;\big|\; 2^\lambda > \theta\bigr\}, \qquad
+  h \;:=\; \theta^+.
+\]
+Then in pure $\mathrm{ZFC}$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\kappa \in \Reg$ and $\aleph_1 \le \kappa \le \theta$;
+  \item for every cardinal $\lambda < \kappa$, $\theta^\lambda \le \theta$ (i.e., $2^{<\kappa} = \theta = \theta^{<\kappa}$);
+  \item $h \in \Reg$ and $\theta < h \le 2^\kappa$.
+\end{enumerate}
+\end{proposition}
+
+\begin{definition}\label{def:F}
+Write $G(X) := \mathcal{P}_{<\kappa}(X) = \{S \subseteq X \mid |S| < \kappa\}$. For every set $X$, define
+\[
+  K(X) \;:=\; \bigl\{(E_n)_{n < \omega} \;\big|\; \forall n < \omega,\; E_n \subseteq X,\; |E_n| = h\bigr\} / {\equiv_{\fin}},
+\]
+where $(E_n) \equiv_{\fin} (E'_n) \iff \exists N < \omega,\; \forall n \ge N,\; E_n = E'_n$. Define the action of $F : \Set \to \Set$ on objects by the disjoint union
+\[
+  F(X) \;:=\; G(X) \;\sqcup\; K(X),
+\]
+writing $\mathsf{L}(S)$ and $\mathsf{R}([(E_n)])$ for the left and right coproduct injections, respectively. For any map $g : X \to Y$, define $F(g) : F(X) \to F(Y)$ as follows:
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Left branch:} $F(g)(\mathsf{L}(S)) := \mathsf{L}(g[S])$.
+  \item \textbf{Right branch:} Given a representative $(E_n)_{n < \omega}$, let $B_g((E_n)) := \{n < \omega \mid |g[E_n]| < h\}$.
+    \begin{itemize}[leftmargin=1.5em]
+      \item If $B_g((E_n))$ is finite, choose an index $n_0 \notin B_g((E_n))$, set
+      \[
+        \widetilde{E}_n \;:=\;
+        \begin{cases}
+          g[E_n], & n \notin B_g((E_n)), \\
+          g[E_{n_0}], & n \in B_g((E_n)),
+        \end{cases}
+      \]
+      and define $F(g)(\mathsf{R}([(E_n)])) := \mathsf{R}([(\widetilde{E}_n)])$.
+      \item If $B_g((E_n))$ is infinite, define $F(g)(\mathsf{R}([(E_n)])) := \mathsf{L}(\emptyset)$.
+    \end{itemize}
+\end{itemize}
+Define also the component maps $\iota_X : G(X) \hookrightarrow F(X)$ by $\iota_X(S) := \mathsf{L}(S)$ and $d_X : F(X) \twoheadrightarrow G(X)$ by $d_X(\mathsf{L}(S)) := S$ and $d_X(\mathsf{R}(u)) := \emptyset$. Clearly $\iota : G \Rightarrow F$ is a natural transformation satisfying $d \circ \iota = \id_G$. Moreover, for any $g : X \to Y$ and $u \in K(X)$, whether $B_g$ is finite or infinite we have $d_Y(F(g)(\mathsf{R}(u))) = \emptyset = G(g)(\emptyset) = G(g)(d_X(\mathsf{R}(u)))$, so $d : F \Rightarrow G$ is also a natural transformation.
+\end{definition}
+
+\subsection*{Terminal Sequence and Notation}
+
+By transfinite recursion over $\Ord$, the \emph{terminal sequence} $(A_\alpha, f_\alpha^\beta : A_\beta \to A_\alpha)_{\alpha \le \beta}$ of $F$ is defined by $A_0 := 1 = \{*\}$; $A_{\alpha + 1} := F(A_\alpha)$ with $f_{\alpha + 1}^{\beta + 1} := F(f_\alpha^\beta)$; and $A_\lambda := \varprojlim_{\alpha < \lambda} A_\alpha$ with limit projections $f_\alpha^\lambda : A_\lambda \to A_\alpha$ for every nonzero limit ordinal $\lambda$. To distinguish the base functor $G$, we write $(A_\alpha^G, (f^G)_\alpha^\beta)$ for its terminal sequence. When the terminal sequence stabilizes at a final coalgebra $\omega_F : \Omega_F \xrightarrow{\sim} F(\Omega_F)$, we write $b_\alpha : \Omega_F \to A_\alpha$ for the induced behavioral cone and set
+\begin{align*}
+  \Mon(F) &:= \min\bigl\{\alpha \mid f_\alpha^{\alpha + 1} \text{ is injective}\bigr\}, &
+  \Stab(F) &:= \min\bigl\{\alpha \mid f_\alpha^{\alpha + 1} \text{ is bijective}\bigr\}, \\
+  \mu_{\fin}(F) &:= \min\bigl\{\alpha \mid b_\alpha \text{ is injective}\bigr\}.
+\end{align*}
+We denote by $\Acc_\chi(\Set)$ the class of $\chi$-accessible endofunctors on $\Set$, and set
+\[
+  \SAKP \;:=\; \{0, 1\} \;\cup\; \Reg \;\cup\; \bigl\{\alpha + \beta \;\big|\; \alpha, \beta \in \Reg,\; \beta \le \alpha\bigr\}.
+\]
+
+\begin{proposition}\label{prop:F-basic}
+$F : \Set \to \Set$ is a well-defined covariant endofunctor, preserves all injections, and satisfies $F \in \Acc_{h^+}(\Set) = \Acc_{(2^{\aleph_0})^{++}}(\Set)$.
+\end{proposition}
+
+\section{Basic Bounds for the Base Functor \texorpdfstring{$G = \mathcal{P}_{<\kappa}$}{G = P(<kappa)}}
+
+\begin{lemma}\label{lem:pre-kappa}
+For every ordinal $\alpha < \kappa$, we have $|A_\alpha^G| \le \theta < h$. Consequently, for every $\alpha \le \kappa$, the induced map $\iota_\alpha : A_\alpha^G \xrightarrow{\sim} A_\alpha$ is bijective, with inverse $d_\alpha : A_\alpha \xrightarrow{\sim} A_\alpha^G$.
+\end{lemma}
+
+\begin{proof}
+We show $|A_\alpha^G| \le \theta$ by transfinite induction on $\alpha < \kappa$: $|A_0^G| = 1 \le \theta$; at successor steps, Proposition~\ref{prop:jump}(2) gives $|A_{\alpha + 1}^G| = |\mathcal{P}_{<\kappa}(A_\alpha^G)| \le \theta^{<\kappa} = \theta$; at nonzero limit ordinals $\lambda < \kappa$, $|A_\lambda^G| \le \prod_{\beta < \lambda} |A_\beta^G| \le \theta^{|\lambda|} \le \theta$. Since $|A_\alpha^G| < h$ for all $\alpha < \kappa$, we have $K(A_\alpha^G) = \emptyset$, so $\iota_{A_\alpha^G} : G(A_\alpha^G) \xrightarrow{\sim} F(A_\alpha^G)$ is bijective. Transfinite induction on $\alpha \le \kappa$ then shows that $\iota_\alpha$ is bijective; since $d_\alpha \circ \iota_\alpha = \id_{A_\alpha^G}$, its inverse is $d_\alpha$.
+\end{proof}
+
+\begin{proposition}\label{prop:base-standard}
+For $G = \mathcal{P}_{<\kappa} \in \Acc_\kappa(\Set)$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $(f^G)_\kappa^{\kappa + 1} : G(A_\kappa^G) \hookrightarrow A_\kappa^G$ is injective, $\mu_{\fin}(G) = \Mon(G) = \kappa$, and $|A_\kappa^G| = 2^\kappa \ge h$;
+  \item the terminal sequence of $G$ stabilizes at $\kappa + \omega$ with final coalgebra $C := \Omega_G \cong \bigcap_{n < \omega} B_n$, where $B_n := (f^G)_\kappa^{\kappa + n}[A_{\kappa + n}^G] \subseteq A_\kappa^G$.
+\end{enumerate}
+\end{proposition}
+
+\begin{lemma}\label{lem:C-card}
+$|C| \le \theta < h$.
+\end{lemma}
+
+\begin{proof}
+For any $c \in C$, form the $\omega$-step successor closure rooted at $c$:
+\[
+  V_0 := \{c\}, \qquad V_{n + 1} := V_n \cup \bigcup_{x \in V_n} \omega_G(x), \qquad V(c) := \bigcup_{n < \omega} V_n.
+\]
+Since $\kappa \ge \aleph_1$ is regular and $|\omega_G(x)| < \kappa$ for each $x$, induction gives $|V_n| < \kappa$ for all $n < \omega$, and hence $|V(c)| < \kappa$. Thus $(V(c), \omega_G|_{V(c)})$ is a pointed $G$-subcoalgebra of $C$ containing $c$ (equivalently, a pointed directed graph on a carrier of cardinality $< \kappa$).
+
+If two states $c, c' \in C$ have isomorphic pointed $G$-subcoalgebras $\phi : (V(c), c) \xrightarrow{\sim} (V(c'), c')$, then both the inclusion $j : V(c) \hookrightarrow C$ and the composite $j' \circ \phi : V(c) \to C$ are $G$-coalgebra homomorphisms into the final coalgebra $C$. By finality, $j = j' \circ \phi$, whence $c = j(c) = j'(\phi(c)) = c'$. Hence distinct states correspond to non-isomorphic pointed directed graphs of cardinality $< \kappa$. For each cardinal $1 \le \mu < \kappa$, there are at most $\mu \cdot 2^{\mu^2}$ pointed directed graphs on $\mu$: if $\mu < \aleph_0$, then $\mu \cdot 2^{\mu^2} < \aleph_0 \le \theta$; if $\aleph_0 \le \mu < \kappa$, then $\mu^2 = \mu$ and Proposition~\ref{prop:jump}(2) yields $2^{\mu^2} = 2^\mu \le \theta$, so $\mu \cdot 2^{\mu^2} \le \theta$. Using $\kappa \le \theta$ from Proposition~\ref{prop:jump}(1), we obtain
+\[
+  |C| \;\le\; \sum_{1 \le \mu < \kappa} \mu \cdot 2^{\mu^2} \;\le\; \kappa \cdot \theta \;=\; \theta \;<\; h. \qedhere
+\]
+\end{proof}
+
+\section{Upper Bound: \texorpdfstring{$\Stab(F) \le \kappa + \omega^2$}{Stab(F) <= kappa + omega squared}}
+
+Via the natural inclusion $\iota : G \hookrightarrow F$, we regard the base final coalgebra $(C, \omega_G)$ as an $F$-coalgebra $(C, \mathsf{L} \circ \omega_G)$. The next lemma shows that from stage $\kappa$ onward, $C$ forms a self-contained, rigid subchain $(C_\xi)_{\xi \ge \kappa}$ inside $(A_\xi)_{\xi \ge \kappa}$.
+
+\begin{lemma}\label{lem:core}
+Let $c_\xi : C \to A_\xi$ denote the observation cone induced by the $F$-coalgebra $(C, \mathsf{L} \circ \omega_G)$ (so $c_0 = !_C$ and $c_{\xi + 1} = F(c_\xi) \circ \mathsf{L} \circ \omega_G = \mathsf{L} \circ G(c_\xi) \circ \omega_G$). For every ordinal $\xi \ge \kappa$, set $C_\xi := c_\xi[C] \subseteq A_\xi$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $c_\xi = \iota_\xi \circ b_\xi^G$ for every $\xi \ge 0$;
+  \item $c_\xi : C \hookrightarrow A_\xi$ is injective and $|C_\xi| = |C| \le \theta < h$ for every $\xi \ge \kappa$;
+  \item the restricted projection $f_\xi^\eta|_{C_\eta} : C_\eta \xrightarrow{\sim} C_\xi$ is bijective for all $\eta \ge \xi \ge \kappa$;
+  \item $K(C_\xi) = \emptyset$ and $F(C_\xi) = \mathsf{L}[G(C_\xi)] = C_{\xi + 1}$ (viewed as a subset of $A_{\xi + 1}$) for every $\xi \ge \kappa$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+  \item Follows directly by transfinite induction on $\xi$, using the naturality of $\iota$ at successor steps.
+  \item By Lemma~\ref{lem:pre-kappa} and Proposition~\ref{prop:base-standard}, $\iota_\kappa : A_\kappa^G \xrightarrow{\sim} A_\kappa$ is bijective while $b_\kappa^G : C \hookrightarrow A_\kappa^G$ is injective, so $c_\kappa = \iota_\kappa \circ b_\kappa^G$ is injective. From the cone identity $f_\kappa^\xi \circ c_\xi = c_\kappa$, it follows that $c_\xi$ is injective for all $\xi \ge \kappa$, and Lemma~\ref{lem:C-card} gives $|C_\xi| = |C| \le \theta < h$.
+  \item From $f_\xi^\eta \circ c_\eta = c_\xi$ and the bijections $c_\eta : C \xrightarrow{\sim} C_\eta$, $c_\xi : C \xrightarrow{\sim} C_\xi$, we obtain $f_\xi^\eta|_{C_\eta} = c_\xi \circ c_\eta^{-1}$, which is bijective.
+  \item Since $|C_\xi| < h$ by (2), we have $K(C_\xi) = \emptyset$ and hence $F(C_\xi) = \mathsf{L}[G(C_\xi)]$. Because both $\omega_G : C \xrightarrow{\sim} G(C)$ and $G(c_\xi) : G(C) \xrightarrow{\sim} G(C_\xi)$ are bijective, taking images yields
+  \[
+    C_{\xi + 1} \;=\; c_{\xi + 1}[C] \;=\; \mathsf{L}\bigl[G(c_\xi)[\omega_G[C]]\bigr] \;=\; \mathsf{L}\bigl[G(C_\xi)\bigr] \;=\; F(C_\xi). \qedhere
+  \]
+\end{enumerate}
+\end{proof}
+
+Beyond stage $\kappa$, although $F$ can continuously generate elements outside $A_\xi^G$ via the right branch $K$, every downward projection spanning $\omega$ steps forces the entire stage back into the core $C_{\kappa + \beta}$: at $\beta = 0$ this is driven by the isomorphism $d_\kappa : A_\kappa \xrightarrow{\sim} A_\kappa^G$ together with the retraction $d$; at successor steps the right branch maps into the small core of size $< h$ and collapses to $\mathsf{L}(\emptyset)$; and at limit steps the rigidity of the core pins down a unique matching element $c \in C$.
+
+\begin{lemma}\label{lem:moving-image}
+For every ordinal $\beta \ge 0$,
+\begin{equation}\label{eq:moving-image}
+  f_{\kappa + \beta}^{\kappa + \omega + \beta}\bigl[A_{\kappa + \omega + \beta}\bigr] \;=\; C_{\kappa + \beta}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The reverse inclusion $C_{\kappa + \beta} = f_{\kappa + \beta}^{\kappa + \omega + \beta}[C_{\kappa + \omega + \beta}] \subseteq f_{\kappa + \beta}^{\kappa + \omega + \beta}[A_{\kappa + \omega + \beta}]$ holds by Lemma~\ref{lem:core}(3). We prove the forward inclusion by transfinite induction on $\beta$:
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Base case ($\beta = 0$).} The natural retraction $d : F \Rightarrow G$ induces terminal sequence morphisms $d_\xi : A_\xi \to A_\xi^G$ fitting, for every $n < \omega$, into the commutative square
+  \[
+    \begin{array}{ccc}
+      A_{\kappa + n} & \xrightarrow{\;d_{\kappa + n}\;} & A_{\kappa + n}^G \\[2pt]
+      \Big\downarrow\scriptstyle f_\kappa^{\kappa + n} & & \Big\downarrow\scriptstyle (f^G)_\kappa^{\kappa + n} \\[6pt]
+      A_\kappa & \xrightarrow[\sim]{\;d_\kappa\;} & A_\kappa^G
+    \end{array}
+  \]
+  whose bottom arrow $d_\kappa = \iota_\kappa^{-1}$ is bijective by Lemma~\ref{lem:pre-kappa}. Thus $f_\kappa^{\kappa + n}[A_{\kappa + n}] \subseteq \iota_\kappa[B_n]$ for each $n < \omega$. By Proposition~\ref{prop:base-standard}(2) and Lemma~\ref{lem:core}(1),
+  \[
+    f_\kappa^{\kappa + \omega}\bigl[A_{\kappa + \omega}\bigr]
+    \;\subseteq\; \bigcap_{n < \omega} f_\kappa^{\kappa + n}\bigl[A_{\kappa + n}\bigr]
+    \;\subseteq\; \bigcap_{n < \omega} \iota_\kappa[B_n]
+    \;=\; \iota_\kappa\bigl[b_\kappa^G[C]\bigr]
+    \;=\; C_\kappa.
+  \]
+
+  \item \textbf{Successor step ($\beta \to \beta + 1$).} Put $g := f_{\kappa + \beta}^{\kappa + \omega + \beta} : A_{\kappa + \omega + \beta} \to A_{\kappa + \beta}$, so that $f_{\kappa + \beta + 1}^{\kappa + \omega + \beta + 1} = F(g)$. By the induction hypothesis and Lemma~\ref{lem:core}(2), $g[A_{\kappa + \omega + \beta}] = C_{\kappa + \beta}$ and $|C_{\kappa + \beta}| = |C| \le \theta < h$. Take any $u \in A_{\kappa + \omega + \beta + 1} = G(A_{\kappa + \omega + \beta}) \sqcup K(A_{\kappa + \omega + \beta})$:
+  \begin{itemize}[leftmargin=1.5em]
+    \item \emph{Left branch:} If $u = \mathsf{L}(S)$ with $|S| < \kappa$, then $g[S] \subseteq C_{\kappa + \beta}$ and $|g[S]| \le |S| < \kappa$, so $g[S] \in G(C_{\kappa + \beta})$. By Lemma~\ref{lem:core}(4),
+    \[
+      F(g)(u) \;=\; \mathsf{L}\bigl(g[S]\bigr) \;\in\; \mathsf{L}\bigl[G(C_{\kappa + \beta})\bigr] \;=\; C_{\kappa + \beta + 1}.
+    \]
+    \item \emph{Right branch:} If $u = \mathsf{R}([(E_n)_{n < \omega}])$ with $|E_n| = h$ for all $n < \omega$, then $g[E_n] \subseteq C_{\kappa + \beta}$ implies $|g[E_n]| \le |C_{\kappa + \beta}| = |C| < h$ for every $n < \omega$, so $B_g((E_n)) = \omega$ is infinite. By Definition~\ref{def:F} and Lemma~\ref{lem:core}(4),
+    \[
+      F(g)(u) \;=\; \mathsf{L}(\emptyset) \;\in\; \mathsf{L}\bigl[G(C_{\kappa + \beta})\bigr] \;=\; C_{\kappa + \beta + 1}.
+    \]
+  \end{itemize}
+  Combining both branches gives $f_{\kappa + \beta + 1}^{\kappa + \omega + \beta + 1}[A_{\kappa + \omega + \beta + 1}] \subseteq C_{\kappa + \beta + 1}$.
+
+  \item \textbf{Limit step ($\beta > 0$ limit).} Take $x \in A_{\kappa + \omega + \beta}$ and set $y := f_{\kappa + \beta}^{\kappa + \omega + \beta}(x) \in A_{\kappa + \beta}$. For every $\gamma < \beta$, we have $\kappa + \omega + \gamma < \kappa + \omega + \beta$, so the induction hypothesis gives
+  \[
+    f_{\kappa + \gamma}^{\kappa + \beta}(y) \;=\; f_{\kappa + \gamma}^{\kappa + \omega + \gamma}\bigl(f_{\kappa + \omega + \gamma}^{\kappa + \omega + \beta}(x)\bigr) \;\in\; C_{\kappa + \gamma}.
+  \]
+  Setting $\gamma = 0$ yields $f_\kappa^{\kappa + \beta}(y) \in C_\kappa = c_\kappa[C]$, so injectivity of $c_\kappa$ determines a unique $c \in C$ with $f_\kappa^{\kappa + \beta}(y) = c_\kappa(c)$. For any $\gamma < \beta$, write $f_{\kappa + \gamma}^{\kappa + \beta}(y) = c_{\kappa + \gamma}(c')$ with $c' \in C$; composing on the left with $f_\kappa^{\kappa + \gamma}$ gives $c_\kappa(c') = f_\kappa^{\kappa + \beta}(y) = c_\kappa(c)$, whence $c' = c$ by injectivity of $c_\kappa$. Thus $f_{\kappa + \gamma}^{\kappa + \beta}(y) = c_{\kappa + \gamma}(c) = f_{\kappa + \gamma}^{\kappa + \beta}(c_{\kappa + \beta}(c))$ for all $\gamma < \beta$. Since $\{\kappa + \gamma \mid \gamma < \beta\}$ is cofinal in $\kappa + \beta$, joint injectivity of the limit projections gives $y = c_{\kappa + \beta}(c) \in C_{\kappa + \beta}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{corollary}\label{cor:upper-bound}
+$\Stab(F) \le \kappa + \omega^2$, $\Omega_F \cong (C, \mathsf{L} \circ \omega_G)$, and $\mu_{\fin}(F) = \kappa$.
+\end{corollary}
+
+\begin{proof}
+Setting $\beta = \omega^2$ in Lemma~\ref{lem:moving-image} and using $\omega + \omega^2 = \omega^2$, we obtain $A_{\kappa + \omega^2} = C_{\kappa + \omega^2}$. By Lemma~\ref{lem:core}(3)--(4),
+\[
+  A_{\kappa + \omega^2 + 1} \;=\; F\bigl(C_{\kappa + \omega^2}\bigr) \;=\; C_{\kappa + \omega^2 + 1} \;\xrightarrow[\sim]{\;f_{\kappa + \omega^2}^{\kappa + \omega^2 + 1}\;}\; C_{\kappa + \omega^2} \;=\; A_{\kappa + \omega^2},
+\]
+so $\Stab(F) \le \kappa + \omega^2$, $\Omega_F \cong (C, \mathsf{L} \circ \omega_G)$, and $\mu_{\fin}(F) = \kappa$ by Lemma~\ref{lem:pre-kappa} and Proposition~\ref{prop:base-standard}(1).
+\end{proof}
+
+\section{Lower Bound: \texorpdfstring{$\Mon(F) \ge \kappa + \omega^2$}{Mon(F) >= kappa + omega squared}}
+
+\subsection{The Singleton Right-Shift Operators \texorpdfstring{$w_k$}{wk}}
+
+For any ordinal $\gamma$, any $x \in A_\gamma$, and any $k < \omega$, define $w_k : A_\gamma \to A_{\gamma + k}$ recursively by
+\[
+  w_0(x) \;:=\; x \in A_\gamma, \qquad
+  w_{k + 1}(x) \;:=\; \mathsf{L}\bigl(\{w_k(x)\}\bigr) \in G(A_{\gamma + k}) \subseteq A_{\gamma + k + 1}.
+\]
+For every $j < \omega$, set $\lambda_j := \kappa + \omega \cdot j$.
+
+At a nonzero limit ordinal $\lambda$, applying $w_k$ to a coherent sequence $x = (x_\alpha)_{\alpha < \lambda} \in A_\lambda$ and then projecting back via $f_\lambda^{\lambda + k}$ shifts every coordinate $k$ steps to the right while wrapping it in $k$ nested singleton shells. Since $\lambda$ is a limit ordinal, all shifted coordinates $\delta + k < \lambda$ remain within the truncation, making injectivity an immediate consequence of the coordinatewise description.
+
+\begin{lemma}\label{lem:shift-inj}
+\begin{enumerate}[label=(\arabic*)]
+  \item For all ordinals $\delta \le \gamma$, all $x \in A_\gamma$, and all $k < \omega$,
+  \begin{equation}\label{eq:shift}
+    f_{\delta + k}^{\gamma + k}\bigl(w_k(x)\bigr) \;=\; w_k\bigl(f_\delta^\gamma(x)\bigr),
+  \end{equation}
+  and for all $0 \le r < k$, $f_r^{\gamma + k}(w_k(x)) = w_r(*)$, where $* \in A_0$.
+  \item Let $\lambda$ be a nonzero limit ordinal and $k < \omega$. Writing $x \in A_\lambda$ as a coherent sequence $(x_\alpha)_{\alpha < \lambda}$ (with $x_\alpha := f_\alpha^\lambda(x)$) and setting $y := f_\lambda^{\lambda + k}(w_k(x)) = (y_\alpha)_{\alpha < \lambda} \in A_\lambda$, the coordinates of $y$ satisfy:
+  \begin{itemize}[leftmargin=1.5em]
+    \item $y_r = w_r(*)$ for all $0 \le r < k$;
+    \item $y_{\delta + k} = w_k(x_\delta)$ for all $\delta < \lambda$ (noting $\delta + k < \lambda$ since $\lambda$ is a limit);
+    \item $y_{\mu + r} = f_{\mu + r}^{\mu + k}(w_k(x_\mu))$ for every nonzero limit $\mu < \lambda$ and all $0 \le r < k$.
+  \end{itemize}
+  In particular, the map $x \mapsto f_\lambda^{\lambda + k}(w_k(x)) : A_\lambda \to A_\lambda$ is injective.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+  \item We prove~\eqref{eq:shift} by induction on $k < \omega$. The base $k = 0$ is immediate, and for the successor step,
+  \begin{align*}
+    f_{\delta + k + 1}^{\gamma + k + 1}\bigl(w_{k + 1}(x)\bigr)
+    &\;=\; F\bigl(f_{\delta + k}^{\gamma + k}\bigr)\bigl(\mathsf{L}(\{w_k(x)\})\bigr)
+    \;=\; \mathsf{L}\bigl(\{f_{\delta + k}^{\gamma + k}(w_k(x))\}\bigr) \\
+    &\;=\; \mathsf{L}\bigl(\{w_k(f_\delta^\gamma(x))\}\bigr)
+    \;=\; w_{k + 1}\bigl(f_\delta^\gamma(x)\bigr).
+  \end{align*}
+  For $0 \le r < k$, writing $w_k(x) = w_r(w_{k - r}(x))$ and applying~\eqref{eq:shift} to $\delta = 0 \le \gamma + (k - r)$ and $r$ gives $f_r^{\gamma + k}(w_k(x)) = w_r(f_0^{\gamma + k - r}(w_{k - r}(x))) = w_r(*)$.
+
+  \item Setting $\gamma = \lambda$, we compute $y_\alpha = f_\alpha^{\lambda + k}(w_k(x))$ coordinatewise: for $0 \le r < k$, (1) gives $y_r = w_r(*)$; for $\delta < \lambda$, since $\delta + k < \lambda$, \eqref{eq:shift} gives $y_{\delta + k} = w_k(x_\delta)$; for a nonzero limit $\mu < \lambda$ and $0 \le r < k$, since $\mu + r < \mu + k < \lambda < \lambda + k$, \eqref{eq:shift} gives $y_{\mu + r} = f_{\mu + r}^{\mu + k}(f_{\mu + k}^{\lambda + k}(w_k(x))) = f_{\mu + r}^{\mu + k}(w_k(x_\mu))$. Aligning coordinates $\alpha < \lambda$:
+  {\small
+  \[
+    \begin{array}{r|c|ccc|c|cc}
+      \alpha & 0 \le r < k & k & k + 1 & \cdots & \mu + r\ (0 \le r < k) & \mu + k & \mu + k + 1\ \cdots \\
+      \hline
+      x_\alpha & x_r & x_k & x_{k + 1} & \cdots & x_{\mu + r} & x_{\mu + k} & x_{\mu + k + 1}\ \cdots \\
+      y_\alpha & w_r(*) & w_k(x_0) & w_k(x_1) & \cdots & f_{\mu + r}^{\mu + k}(w_k(x_\mu)) & w_k(x_\mu) & w_k(x_{\mu + 1})\ \cdots
+    \end{array}
+  \]}
+  Injectivity follows immediately: if $f_\lambda^{\lambda + k}(w_k(x)) = f_\lambda^{\lambda + k}(w_k(x'))$, then comparing coordinates at $\delta + k$ gives $w_k(x_\delta) = w_k(x'_\delta)$ for all $\delta < \lambda$; since $z \mapsto \mathsf{L}(\{z\})$ is injective, peeling off $k$ layers yields $x_\delta = x'_\delta$ for all $\delta < \lambda$, and hence $x = x'$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}\label{cor:mid-inj}
+Let $\lambda$ be a nonzero limit ordinal and $0 \le m \le k < \omega$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item for every $x \in A_\lambda$,
+  \[
+    f_{\lambda + m}^{\lambda + k}\bigl(w_k(x)\bigr)
+    \;=\; w_m\Bigl(f_\lambda^{\lambda + (k - m)}\bigl(w_{k - m}(x)\bigr)\Bigr)
+    \;\in\; A_{\lambda + m};
+  \]
+  \item the map $x \mapsto f_{\lambda + m}^{\lambda + k}(w_k(x)) : A_\lambda \to A_{\lambda + m}$ is injective.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Write $w_k(x) = w_m(w_{k - m}(x))$ and apply~\eqref{eq:shift} to $\delta = \lambda \le \gamma = \lambda + (k - m)$ and $m$. (2) Follows immediately from $f_\lambda^{\lambda + m} \circ (f_{\lambda + m}^{\lambda + k} \circ w_k) = f_\lambda^{\lambda + k} \circ w_k$ and Lemma~\ref{lem:shift-inj}(2).
+\end{proof}
+
+\subsection{Block Cardinality Regeneration}
+
+To pass inductively from $|A_{\lambda_j}| \ge h$ to $|A_{\lambda_{j + 1}}| \ge h$, we encode each $h$-element subset $H \subseteq A_\lambda$ ($\lambda := \lambda_j$) as a coherent thread in $A_{\lambda + \omega}$. Because the connecting maps are not surjective in general, we cannot lift $H$ to arbitrary finite heights $\lambda + m$ by taking preimages; instead, we lift $H$ up to height $\lambda + k$ via $w_k[H] \subseteq A_{\lambda + k}$ and project downward along column $k$ to all lower levels $m \le k$ to form an upper-triangular array. At level $m$, the finitely many columns $k < m$ are exhausted, and the quotient modulo $\equiv_{\fin}$ in $K$ allows us to pad and ignore that finite prefix.
+
+\begin{lemma}\label{lem:regen}
+For every $j < \omega$, $|A_{\lambda_j}| \ge h$.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $j < \omega$. The base case $j = 0$ holds by Lemma~\ref{lem:pre-kappa} and Proposition~\ref{prop:base-standard}(1), which give $|A_\kappa| = |A_\kappa^G| = 2^\kappa \ge h$.
+
+For the inductive step, set $\lambda := \lambda_j$, assume $|A_\lambda| \ge h$, and choose $2^h$ pairwise distinct $h$-element subsets $H \subseteq A_\lambda$. For each such $H$ and all $m, k < \omega$, define $E_{m, k}(H) \subseteq A_{\lambda + m}$ by
+\[
+  E_{m, k}(H) \;:=\;
+  \begin{cases}
+    \bigl\{f_{\lambda + m}^{\lambda + k}(w_k(x)) \;\big|\; x \in H\bigr\}, & k \ge m, \\
+    E_{m, m}(H), & k < m.
+  \end{cases}
+\]
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Row $m$ $\backslash$ Column $k$ & $k = 0$ & $k = 1$ & $k = 2$ & $\cdots$ \\
+\midrule
+$m = 0$ ($A_\lambda$) & $w_0[H] = H$ & $f_\lambda^{\lambda + 1}[w_1[H]]$ & $f_\lambda^{\lambda + 2}[w_2[H]]$ & $\cdots$ \\
+$m = 1$ ($A_{\lambda + 1}$) & $E_{1, 1}(H)$ & $w_1[H]$ & $f_{\lambda + 1}^{\lambda + 2}[w_2[H]]$ & $\cdots$ \\
+$m = 2$ ($A_{\lambda + 2}$) & $E_{2, 2}(H)$ & $E_{2, 2}(H)$ & $w_2[H]$ & $\cdots$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+By Corollary~\ref{cor:mid-inj}(2), we have $|E_{m, k}(H)| = h$ for all $m, k < \omega$.
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Construction of the sequence $u_{m + 1}(H)$.} For each $m < \omega$, pack the $m$-th row into
+  \[
+    u_{m + 1}(H) \;:=\; \mathsf{R}\bigl([(E_{m, k}(H))_{k < \omega}]\bigr) \;\in\; K(A_{\lambda + m}) \;\subseteq\; A_{\lambda + m + 1}.
+  \]
+
+  \item \textbf{Coherence and gluing into $u(H) \in A_{\lambda_{j + 1}}$.} By cofinality, there is a canonical isomorphism $A_{\lambda_{j + 1}} = A_{\lambda + \omega} \cong \varprojlim_{m < \omega} A_{\lambda + m + 1}$. We first verify single-step coherence $f_{\lambda + m + 1}^{\lambda + m + 2}(u_{m + 2}(H)) = u_{m + 1}(H)$ for every $m < \omega$. Fix $m < \omega$ and write $g := f_{\lambda + m}^{\lambda + m + 1}$, so $f_{\lambda + m + 1}^{\lambda + m + 2} = F(g)$. Since $K$ is defined modulo $\equiv_{\fin}$ and every term of $(E_{m, k}(H))_{k < \omega}$ already has cardinality $h$, it suffices to check termwise equality $g[E_{m + 1, k}(H)] = E_{m, k}(H)$ for all $k \ge m + 1$. Indeed, for every $k \ge m + 1$, since $\lambda + m \le \lambda + m + 1 \le \lambda + k$,
+  \begin{align*}
+    g\bigl[E_{m + 1, k}(H)\bigr]
+    &\;=\; \Bigl\{f_{\lambda + m}^{\lambda + m + 1}\bigl(f_{\lambda + m + 1}^{\lambda + k}(w_k(x))\bigr) \;\Big|\; x \in H\Bigr\} \\
+    &\;=\; \bigl\{f_{\lambda + m}^{\lambda + k}(w_k(x)) \;\big|\; x \in H\bigr\}
+    \;=\; E_{m, k}(H).
+  \end{align*}
+  By induction on step differences, the entire cofinal chain $(u_{m + 1}(H))_{m < \omega}$ is coherent, and therefore uniquely determines a thread $u(H) \in A_{\lambda_{j + 1}}$ satisfying $f_{\lambda + 1}^{\lambda_{j + 1}}(u(H)) = u_1(H)$.
+
+  \item \textbf{Separation at the first coordinate.} For any distinct $H_1 \neq H_2$, Lemma~\ref{lem:shift-inj}(2) applied at row $m = 0$ yields $E_{0, k}(H_1) \neq E_{0, k}(H_2)$ for \emph{all} $k < \omega$. Hence the two sequences remain distinct modulo $\equiv_{\fin}$, so $u_1(H_1) \neq u_1(H_2)$ and thus $u(H_1) \neq u(H_2)$.
+\end{enumerate}
+Therefore $H \mapsto u(H)$ is injective, giving $|A_{\lambda_{j + 1}}| \ge 2^h \ge h$.
+\end{proof}
+
+\subsection{Cofinal Non-Injectivity}
+
+At each block limit $\lambda' := \lambda_{j + 1} = \lambda + \omega$ ($\lambda := \lambda_j$), applying Lemma~\ref{lem:moving-image} directly to $\beta = \omega \cdot j + m$ yields $f_{\lambda + m}^{\lambda' + m}[A_{\lambda' + m}] = C_{\lambda + m}$. Consequently, any subset of $A_{\lambda'}$ that lifts $k$ steps up into $A_{\lambda' + k}$ ($k \ge m$) projects under $f_{\lambda + m}^{\lambda'}$ into the small core $C_{\lambda + m}$ of cardinality $< h$. Assembling a sequence of such $h$-element subsets $E_k$ via $w_k$ into a right-branch element $v$ forces $v$ to collapse to $\mathsf{L}(\emptyset)$ at every lower stage $\lambda + m + 1$.
+
+\begin{lemma}\label{lem:non-monic}
+For every $j < \omega$, the single-step connecting map $f_{\lambda_{j + 1}}^{\lambda_{j + 1} + 1} : F(A_{\lambda_{j + 1}}) \to A_{\lambda_{j + 1}}$ is not injective.
+\end{lemma}
+
+\begin{proof}
+Fix $j < \omega$ and write $\lambda := \lambda_j = \kappa + \omega \cdot j$ and $\lambda' := \lambda_{j + 1} = \lambda + \omega$.
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Target and reduction.} We construct an element $v = \mathsf{R}([(E_k)_{k < \omega}]) \in K(A_{\lambda'})$ (so $v \neq \mathsf{L}(\emptyset)$) such that $f_{\lambda'}^{\lambda' + 1}(v) = f_{\lambda'}^{\lambda' + 1}(\mathsf{L}(\emptyset))$. By the cofinal isomorphism $A_{\lambda'} \cong \varprojlim_{m < \omega} A_{\lambda + m + 1}$, the projections $(f_{\lambda + m + 1}^{\lambda'})_{m < \omega}$ are jointly monic, so this equality is equivalent to having, for every $m < \omega$,
+  \[
+    F\bigl(f_{\lambda + m}^{\lambda'}\bigr)(v)
+    \;=\; f_{\lambda + m + 1}^{\lambda' + 1}(v)
+    \;=\; f_{\lambda + m + 1}^{\lambda' + 1}\bigl(\mathsf{L}(\emptyset)\bigr)
+    \;=\; \mathsf{L}(\emptyset).
+  \]
+  By Definition~\ref{def:F}, it suffices to construct a sequence $(E_k)_{k < \omega}$ of $h$-element subsets of $A_{\lambda'}$ such that, for every $m < \omega$, infinitely many $k < \omega$ satisfy $|f_{\lambda + m}^{\lambda'}[E_k]| < h$.
+
+  \item \textbf{Construction of $E_k$ via Lemma~\ref{lem:moving-image}.} For any $m < \omega$, taking $\beta = \omega \cdot j + m$ in Lemma~\ref{lem:moving-image} (since $1 + j = j + 1$, we have $\kappa + \omega + \beta = \lambda' + m$) gives
+  \[
+    f_{\lambda + m}^{\lambda' + m}\bigl[A_{\lambda' + m}\bigr] \;=\; C_{\lambda + m}.
+  \]
+  Choose an $h$-element subset $S_0 \subseteq A_{\lambda'}$ by Lemma~\ref{lem:regen}, and for each $k < \omega$ lift $S_0$ by $w_k$ and project back to $A_{\lambda'}$:
+  \[
+    E_k \;:=\; f_{\lambda'}^{\lambda' + k}\bigl[w_k[S_0]\bigr] \;\subseteq\; f_{\lambda'}^{\lambda' + k}\bigl[A_{\lambda' + k}\bigr] \;\subseteq\; A_{\lambda'}.
+  \]
+  By Lemma~\ref{lem:shift-inj}(2), every $E_k$ has cardinality $|E_k| = |S_0| = h$. Moreover, for all $m \le k < \omega$, since $\lambda + m \le \lambda' \le \lambda' + m \le \lambda' + k$,
+  \begin{align*}
+    f_{\lambda + m}^{\lambda'}\bigl[E_k\bigr]
+    &\;\subseteq\; f_{\lambda + m}^{\lambda'}\Bigl[f_{\lambda'}^{\lambda' + k}\bigl[A_{\lambda' + k}\bigr]\Bigr]
+    \;=\; f_{\lambda + m}^{\lambda' + k}\bigl[A_{\lambda' + k}\bigr] \\
+    &\;\subseteq\; f_{\lambda + m}^{\lambda' + m}\bigl[A_{\lambda' + m}\bigr]
+    \;=\; C_{\lambda + m},
+  \end{align*}
+  whence $|f_{\lambda + m}^{\lambda'}[E_k]| \le |C_{\lambda + m}| = |C| \le \theta < h$ by Lemma~\ref{lem:core}(2).
+
+  \item \textbf{Conclusion.} Set $v := \mathsf{R}([(E_k)_{k < \omega}]) \in K(A_{\lambda'})$. For any fixed $m < \omega$, all $k \ge m$ (infinitely many indices) satisfy $|f_{\lambda + m}^{\lambda'}[E_k]| < h$, so $F(f_{\lambda + m}^{\lambda'})(v) = \mathsf{L}(\emptyset)$. By Step~(1), $f_{\lambda'}^{\lambda' + 1}(v) = f_{\lambda'}^{\lambda' + 1}(\mathsf{L}(\emptyset))$, hence $f_{\lambda'}^{\lambda' + 1}$ is not injective. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Main Theorem and Specializations}
+
+\begin{theorem}\label{thm:main}
+In pure $\mathrm{ZFC}$, the endofunctor $F \in \Acc_{(2^{\aleph_0})^{++}}(\Set)$ preserves all injections and satisfies
+\[
+  \Mon(F) \;=\; \Stab(F) \;=\; \kappa + \omega^2 \;\notin\; \SAKP, \qquad
+  \mu_{\fin}(F) \;=\; \kappa.
+\]
+\end{theorem}
+
+\begin{proof}
+Combine Proposition~\ref{prop:F-basic}, Corollary~\ref{cor:upper-bound}, and Lemma~\ref{lem:non-monic}.
+\end{proof}
+
+\subsection*{Specializations and Extensions}
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Specialization under $\mathrm{CH}$:} Assuming $\mathrm{ZFC} + \mathrm{CH}$, we have $\theta = \aleph_1$, $\kappa = \omega_1$, $h = \aleph_2$, and $h^+ = \omega_3$, so $F \in \Acc_{\omega_3}(\Set)$ satisfies $\Stab(F) = \omega_1 + \omega^2 \notin \SAKP$.
+  \item \textbf{Proper class of stabilization ordinals:} Replacing $\aleph_0$ in Proposition~\ref{prop:jump} by an arbitrary infinite cardinal $\tau$ and setting $\theta_\tau := 2^\tau$, $\kappa_\tau := \min\{\lambda \in \Card \mid 2^\lambda > \theta_\tau\} \in \Reg$, and $h_\tau := \theta_\tau^+$, the entire proof carries over verbatim, yielding in pure $\mathrm{ZFC}$ a proper class of stabilization ordinals $\kappa_\tau + \omega^2 \notin \SAKP$ (covering $\tau^+ + \omega^2$ for every infinite cardinal $\tau$ under $\mathrm{GCH}$).
+\end{itemize}
+
+\end{document}
