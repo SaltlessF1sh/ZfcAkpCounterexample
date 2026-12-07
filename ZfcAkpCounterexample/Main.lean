@@ -85,6 +85,7 @@ not finitely blind, failing weak pullbacks) and an ordinal `γ = κ + ω²` such
 `μ_fin(F) = κ < Mon(F) = Stab(F) = γ ∉ S_AKP`. -/
 theorem pure_zfc_refutation_of_general_AKP :
     ∃ (F : SetFunctor) (γ : Ordinal.{0}),
+      γ = kappaOrd + Ordinal.omega0 * Ordinal.omega0 ∧
       F.IsAccessible (Order.succ (Order.succ Cardinal.continuum.{0})) ∧
       (∀ {X Y : Type 1} {g : X → Y}, Function.Injective g → Function.Injective (F.map g)) ∧
       (¬ Function.Bijective (F.map (fun _ : ULift.{1, 0} Bool => PUnit.unit))) ∧
@@ -94,6 +95,7 @@ theorem pure_zfc_refutation_of_general_AKP :
       Stabilizes F γ ∧
       ¬ InAKPSpectrum γ :=
   ⟨FShift, topOrd,
+    rfl,
     FShift_isAccessible,
     fun hg => FShift_preserves_injective hg,
     FShift_not_finitely_blind,

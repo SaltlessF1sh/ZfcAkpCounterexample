@@ -1,12 +1,12 @@
 import ZfcAkpCounterexample.Abstract.FinalSequence
 
 /-!
-# General Stabilization, Constant-Coalgebra Cone (Lemma 1.4), and Tail Monicity
+# General Stabilization, Constant-Coalgebra Cone, and Tail Monicity
 
 For any `F : SetFunctor`:
 1. `StabilizesAt F γ` (`Bijective (f_{γ}^{γ+1})`) and `Stabilizes F γ` (minimal stabilizing ordinal).
 2. `stabilizesAt_upward`: stabilization persists to all larger ordinals.
-3. `IsCone` / `coneElem` (Lemma 1.4): given `c : A F 1`, constructs a unique compatible cone
+3. `IsCone` / `coneElem`: given `c : A F 1`, constructs a unique compatible cone
    `coneElem F c α : A F α` with `coneElem F c 1 = c` and `f h (coneElem F c β) = coneElem F c α`,
    inducing split sections `A F 1 → A F α` for all `1 ≤ α`.
 4. `stab_zero_of_subsingleton`, `stab_one_of_isEmpty`: characterization at `0` and `1`.
@@ -333,7 +333,7 @@ private theorem exists_cone_elem {F : SetFunctor} (c : A F 1) :
       rw [hfx, hcs]
       simp_rw [f_comp (Order.lt_succ δ).le hδ x, hfx]
 
-/-- Lemma 1.4: section map `coneMap F α : A F 1 → A F α` for `1 ≤ α`. -/
+/-- Constant-coalgebra cone section map `coneMap F α : A F 1 → A F α` for `1 ≤ α`. -/
 def coneMap (F : SetFunctor) (α : Ordinal.{0}) (c : A F 1) : A F α :=
   Classical.choose (exists_cone_elem c α)
 
@@ -355,7 +355,7 @@ theorem coneMap_one {F : SetFunctor} (c : A F 1) : coneMap F 1 c = c := by
   have hcast := (succEquiv F 0).injective h1
   simpa using congrArg (cast (congrArg (A F) succ_zero_ord)) hcast
 
-/-- Lemma 1.4 consequence: for every `1 ≤ α`, `f_1^α` has a right inverse `coneMap F α`. -/
+/-- For every `1 ≤ α`, `f_1^α` has a right inverse `coneMap F α`. -/
 theorem coneMap_rightInverse {F : SetFunctor} {α : Ordinal.{0}} (h1α : 1 ≤ α) :
     f (F := F) h1α ∘ coneMap F α = id := by
   funext c
